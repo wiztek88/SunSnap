@@ -30,19 +30,26 @@ It was written to survive docking and undocking a laptop: it reads the monitor l
 
 ## Running it
 
-Needs Windows 10 or 11 and the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+Needs 64-bit Windows 10 or 11. The Releases page has two downloads of the same app:
 
-Download `SnapDock.exe` from the Releases page and run it. It sits in the system tray. Right-click the tray icon for options, including "Start with Windows".
+| File | Size | Use it if |
+|---|---|---|
+| `SnapDock.exe` | about 70 MB | You just want it to work. .NET is built in, nothing else to install. |
+| `SnapDock-small.exe` | under 1 MB | You already have the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed. |
+
+Download one and run it; there's no installer. It sits in the system tray. Right-click the tray icon for options, including "Start with Windows".
+
+Windows may warn that the app is from an unknown publisher, because it isn't code-signed. Choose "More info" → "Run anyway" if you trust where you got it.
 
 ## Building it
 
 Needs the .NET 10 SDK.
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
+powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This makes `dist\SnapDock.exe`. Close SnapDock first if it's running, or the file is locked.
+This closes SnapDock if it's running, then makes both downloads in `dist\`: `SnapDock.exe` (self-contained) and `SnapDock-small.exe` (needs .NET 10).
 
 `SnapDock.exe --selftest <folder>` renders the editor and capture toolbar to PNGs and runs a few checks, for development.
 

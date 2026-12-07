@@ -14,6 +14,9 @@
     <ApplicationIcon>snapdock.ico</ApplicationIcon>
     <RootNamespace>SnapDock</RootNamespace>
     <NoWarn>$(NoWarn);CA1416;WFO1000</NoWarn>
+    <Version>1.1.0</Version>
+    <Product>SnapDock</Product>
+    <Description>Screenshot and markup tool</Description>
   </PropertyGroup>
 
 </Project>
