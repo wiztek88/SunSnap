@@ -1,0 +1,8 @@
+# Build output: made from the source code by `dotnet build` / `dotnet publish`, so not stored in git
+bin/
+obj/
+dist/
+
+# Personal Visual Studio settings
+*.csproj.user
+.vs/
