@@ -27,12 +27,12 @@ static class SelfTest
             {
                 new HighlightAnn { X1 = 40, Y1 = 118, X2 = 420, Y2 = 146, Color = Styles.Palette[2] },
                 new RectAnn { X1 = 470, Y1 = 90, X2 = 860, Y2 = 250, Color = Styles.Palette[0], Width = 4 },
-                new CalloutAnn { TX = 640, TY = 300, X = 560, Y = 400, Text = "Set the posting profile here", Color = Styles.Palette[4], FontSize = 18, Width = 4 },
-                new CalloutAnn { TX = 330, TY = 252, X = 120, Y = 420, Text = "Pick vendor group 7", Color = Styles.Palette[0], FontSize = 18, Width = 3, Outline = true },
-                new StepAnn { X = 30, Y = 330, Number = 1, Radius = 26, Color = Styles.Palette[0] },
-                new CalloutAnn { TX = 60, TY = 90, X = -230, Y = -60, Text = "Outside the capture", Color = Styles.Palette[3], FontSize = 16, Width = 3 },
-                new StepAnn { X = 30, Y = 380, Number = 2, Radius = 16, Color = Styles.Palette[0] },
-                new BlurAnn { X1 = 600, Y1 = 30, X2 = 860, Y2 = 60 },
+                new CalloutAnn { TX = 640, TY = 300, X = 560, Y = 400, Text = "Click Save when you're done", Color = Styles.Palette[4], FontSize = 18, Width = 4 },
+                new CalloutAnn { TX = 330, TY = 252, X = 120, Y = 420, Text = "Pick the task to edit", Color = Styles.Palette[0], FontSize = 18, Width = 3, Outline = true },
+                new StepAnn { X = 451, Y = 132, Number = 1, Radius = 17, Color = Styles.Palette[0] },
+                new CalloutAnn { TX = 60, TY = 90, X = -230, Y = -60, Text = "Shapes can go past the edge", Color = Styles.Palette[3], FontSize = 16, Width = 3 },
+                new StepAnn { X = 466, Y = 296, Number = 2, Radius = 15, Color = Styles.Palette[0] },
+                new BlurAnn { X1 = 640, Y1 = 8, X2 = 890, Y2 = 36 },
             },
         };
         Library.Save(doc, true);
@@ -171,29 +171,43 @@ static class SelfTest
         b.Save(path, ImageFormat.Png);
     }
 
+    /// <summary>A generic task-planner window to annotate in screenshots and tests.</summary>
     static Bitmap MakeSample(int w, int h)
     {
         var b = new Bitmap(w, h);
         using var g = Graphics.FromImage(b);
+        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
         g.Clear(Color.White);
-        using var head = new SolidBrush(Color.FromArgb(0, 32, 80));
+        using var head = new SolidBrush(Color.FromArgb(30, 41, 59));
         g.FillRectangle(head, 0, 0, w, 44);
         using var f = new Font("Segoe UI", 11);
+        using var fs = new Font("Segoe UI", 9.5f);
         using var fb = new Font("Segoe UI Semibold", 12);
-        g.DrawString("Vendor posting profiles", fb, Brushes.White, 14, 11);
-        using var grid = new Pen(Color.FromArgb(225, 225, 225));
-        for (int i = 0; i < 9; i++)
+        using var light = new SolidBrush(Color.FromArgb(203, 213, 225));
+        g.DrawString("Team Planner", fb, Brushes.White, 14, 11);
+        g.DrawString("Board     Calendar     Files", f, light, 160, 12);
+        g.DrawString("alex.morgan@example.com", fs, light, w - 250, 14);
+
+        using var grid = new Pen(Color.FromArgb(226, 232, 240));
+        using var muted = new SolidBrush(Color.FromArgb(100, 116, 139));
+        g.DrawString("This week", fb, Brushes.Black, 20, 60);
+        string[] tasks = { "Design review", "Update homepage copy", "Fix login timeout", "Plan team offsite", "Order new monitors", "Write release notes", "Clean up backlog", "Book client demo", "Quarterly survey" };
+        string[] status = { "Done", "In progress", "To do", "To do", "Done", "In progress", "To do", "To do", "Done" };
+        for (int i = 0; i < tasks.Length; i++)
         {
             int y = 90 + i * 28;
             g.DrawLine(grid, 20, y, w / 2, y);
-            g.DrawString($"Profile {i + 1:00}     GEN     Vendor group {i * 7 % 10}", f, Brushes.DimGray, 40, y + 4);
+            g.DrawString(tasks[i], f, Brushes.Black, 40, y + 4);
+            g.DrawString(status[i], fs, muted, w / 2 - 95, y + 6);
         }
+
         g.DrawRectangle(grid, w / 2 + 20, 90, w / 2 - 40, 160);
-        g.DrawString("Summary account   200150", f, Brushes.Black, w / 2 + 36, 110);
-        g.DrawString("Settle account     200160", f, Brushes.Black, w / 2 + 36, 140);
-        using var btn = new SolidBrush(Color.FromArgb(0, 95, 184));
+        g.DrawString("Update homepage copy", fb, Brushes.Black, w / 2 + 36, 104);
+        g.DrawString("Due        Friday 12 Dec", f, muted, w / 2 + 36, 140);
+        g.DrawString("Owner     Alex", f, muted, w / 2 + 36, 168);
+        g.DrawString("Status     In progress", f, muted, w / 2 + 36, 196);
+        using var btn = new SolidBrush(Color.FromArgb(37, 99, 235));
         g.FillRectangle(btn, w / 2 + 36, 280, 120, 32);
         g.DrawString("Save", f, Brushes.White, w / 2 + 76, 286);
         return b;
-    }
-}
+    }}

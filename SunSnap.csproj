@@ -14,7 +14,11 @@
     <ApplicationIcon>sunsnap.ico</ApplicationIcon>
     <RootNamespace>SunSnap</RootNamespace>
     <NoWarn>$(NoWarn);CA1416;WFO1000</NoWarn>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
+    <Authors>wiztek88</Authors>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Copyright>Copyright (c) 2026 wiztek88</Copyright>
+    <PathMap>$(MSBuildProjectDirectory)=SunSnap</PathMap>
     <Product>SunSnap</Product>
     <Description>Screenshot and markup tool</Description>
   </PropertyGroup>

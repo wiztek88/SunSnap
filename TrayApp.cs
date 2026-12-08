@@ -34,6 +34,7 @@ sealed class TrayApp : ApplicationContext
             new ToolStripMenuItem("Change capture shortcut…", null, (_, _) => ChangeHotkey()),
             startupItem,
             new ToolStripSeparator(),
+            new ToolStripMenuItem("Buy me a coffee…", null, (_, _) => OpenUrl(SupportUrl)) { ToolTipText = "Support SunSnap on Ko-fi" },
             new ToolStripMenuItem("Exit", null, (_, _) => ExitThread()),
         });
 
@@ -210,6 +211,14 @@ sealed class TrayApp : ApplicationContext
         if (path != null) editor.OpenPath(path);
         editor.Activate();
         Native.SetForegroundWindow(editor.Handle);
+    }
+
+    const string SupportUrl = "https://ko-fi.com/wiztek";
+
+    static void OpenUrl(string url)
+    {
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex) { Log.Error(ex); }
     }
 
     public static void OpenFolder() =>
