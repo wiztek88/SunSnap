@@ -6,9 +6,12 @@ InstallerType: portable
 Commands:
 - sunsnap
 MinimumOSVersion: 10.0.17763.0
+Dependencies:
+  PackageDependencies:
+  - PackageIdentifier: Microsoft.DotNet.DesktopRuntime.10
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/wiztek88/SunSnap/releases/download/v1.3/SunSnap.exe
-  InstallerSha256: 960FBF3579E283BEFE1A55CA3621DF78D1E00E6460A8F4C2FF3BC9DFD407904C
+  InstallerUrl: https://github.com/wiztek88/SunSnap/releases/download/v1.3/SunSnap-small.exe
+  InstallerSha256: 733C22E2E87A9F0AB76543D70426D8017AE1DBF9488F5D8B6DA2B452DC843342
 ManifestType: installer
 ManifestVersion: 1.6.0
