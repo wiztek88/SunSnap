@@ -1,4 +1,4 @@
-namespace SnapDock;
+namespace SunSnap;
 
 static class Program
 {
@@ -17,8 +17,8 @@ static class Program
             return;
         }
 
-        using var mutex = new Mutex(true, "SnapDock.SingleInstance." + Environment.UserName, out bool first);
-        var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "SnapDock.Show." + Environment.UserName);
+        using var mutex = new Mutex(true, "SunSnap.SingleInstance." + Environment.UserName, out bool first);
+        var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "SunSnap.Show." + Environment.UserName);
         if (!first)
         {
             showEvent.Set(); // already running: just pop the editor open
@@ -30,7 +30,9 @@ static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) Log.Error(ex); };
 
         ApplicationConfiguration.Initialize();
+        Migration.BeforeSettings();
         Settings.Load();
+        Migration.AfterSettings();
         Application.Run(new TrayApp(showEvent));
         GC.KeepAlive(mutex);
     }

@@ -1,6 +1,6 @@
 using System.Drawing.Drawing2D;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>
 /// Draws the current snap and handles all the drawing tools. The control always fills the

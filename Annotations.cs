@@ -1,7 +1,7 @@
 using System.Drawing.Drawing2D;
 using System.Text.Json.Serialization;
 
-namespace SnapDock;
+namespace SunSnap;
 
 public enum ToolKind { Select, Arrow, Rect, Ellipse, Highlight, Pen, Text, Callout, CalloutOutline, Step, Blur, Crop }
 

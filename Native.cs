@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>Win32 calls. Everything here is queried fresh on each use – nothing about the
 /// monitor layout is ever cached, which is what keeps captures correct after docking/undocking.</summary>

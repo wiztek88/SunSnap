@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace SnapDock;
+namespace SunSnap;
 
 sealed class TrayApp : ApplicationContext
 {
@@ -37,7 +37,7 @@ sealed class TrayApp : ApplicationContext
             new ToolStripMenuItem("Exit", null, (_, _) => ExitThread()),
         });
 
-        tray = new NotifyIcon { Icon = TrayIcon(), ContextMenuStrip = menu, Visible = true, Text = "SnapDock" };
+        tray = new NotifyIcon { Icon = TrayIcon(), ContextMenuStrip = menu, Visible = true, Text = "SunSnap" };
         tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) OpenEditor(null); };
 
         hotkey = new HotkeyWindow();
@@ -87,7 +87,7 @@ sealed class TrayApp : ApplicationContext
             }
         }
         captureItem.Text = $"Capture\t{HotkeyText}";
-        tray.Text = $"SnapDock – {HotkeyText} to capture";
+        tray.Text = $"SunSnap – {HotkeyText} to capture";
         if (showBalloon)
         {
             var msg = HotkeyText == "none"
@@ -95,7 +95,7 @@ sealed class TrayApp : ApplicationContext
                 : HotkeyText != Settings.Current.Hotkey
                     ? $"{Settings.Current.Hotkey} is taken by another app, so {HotkeyText} captures instead."
                     : $"Press {HotkeyText} to capture.";
-            tray.ShowBalloonTip(3000, "SnapDock is running", msg, ToolTipIcon.None);
+            tray.ShowBalloonTip(3000, "SunSnap is running", msg, ToolTipIcon.None);
         }
     }
 
@@ -166,7 +166,7 @@ sealed class TrayApp : ApplicationContext
         {
             session = null;
             Log.Error(ex);
-            tray.ShowBalloonTip(3000, "SnapDock", "Capture failed: " + ex.Message, ToolTipIcon.Warning);
+            tray.ShowBalloonTip(3000, "SunSnap", "Capture failed: " + ex.Message, ToolTipIcon.Warning);
             if (restoreEditor && editor is { IsDisposed: false, Visible: false }) editor.Show();
         }
     }
@@ -187,7 +187,7 @@ sealed class TrayApp : ApplicationContext
         catch (Exception ex)
         {
             Log.Error(ex);
-            tray.ShowBalloonTip(3000, "SnapDock", "Couldn't save the capture: " + ex.Message, ToolTipIcon.Warning);
+            tray.ShowBalloonTip(3000, "SunSnap", "Couldn't save the capture: " + ex.Message, ToolTipIcon.Warning);
         }
     }
 
@@ -220,14 +220,14 @@ sealed class TrayApp : ApplicationContext
     static bool IsStartupEnabled()
     {
         using var k = Registry.CurrentUser.OpenSubKey(RunKey);
-        return k?.GetValue("SnapDock") != null;
+        return k?.GetValue("SunSnap") != null;
     }
 
     void ToggleStartup()
     {
         using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (IsStartupEnabled()) k.DeleteValue("SnapDock", false);
-        else k.SetValue("SnapDock", $"\"{Application.ExecutablePath}\"");
+        if (IsStartupEnabled()) k.DeleteValue("SunSnap", false);
+        else k.SetValue("SunSnap", $"\"{Application.ExecutablePath}\"");
         startupItem.Checked = IsStartupEnabled();
     }
 
@@ -252,7 +252,7 @@ sealed class HotkeyDialog : Form
 
     public HotkeyDialog(string current)
     {
-        Text = "SnapDock – capture shortcut";
+        Text = "SunSnap – capture shortcut";
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = false;
         ShowInTaskbar = true;

@@ -1,9 +1,9 @@
 using System.Drawing.Imaging;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>
-/// Developer check: `SnapDock.exe --selftest <folder>` renders the editor and the capture toolbar
+/// Developer check: `SunSnap.exe --selftest <folder>` renders the editor and the capture toolbar
 /// from a synthetic image into PNGs and probes the taskbar's UI elements. Uses a throwaway library
 /// folder and never writes settings.
 /// </summary>
@@ -16,6 +16,7 @@ static class SelfTest
         Settings.Current.Folder = Path.Combine(outDir, "library");
         if (Directory.Exists(Settings.Current.Folder)) Directory.Delete(Settings.Current.Folder, true);
         var report = new List<string>();
+        IconPreview(Path.Combine(outDir, "icon-preview.png"));
 
         using var sample = MakeSample(900, 560);
         var doc = new SnapDoc
@@ -127,6 +128,34 @@ static class SelfTest
             report.Add("dpi cycle        " + State());
         }
         Save(ed, Path.Combine(outDir, "editor-after-dpi-cycle.png"));
+    }
+
+    /// <summary>The app icon at its real sizes (top) and enlarged 4x (below), on light and dark.</summary>
+    static void IconPreview(string path)
+    {
+        int[] sizes = { 16, 20, 24, 32, 48 };
+        using var b = new Bitmap(1000, 560);
+        using var g = Graphics.FromImage(b);
+        g.Clear(Color.White);
+        using (var dark = new SolidBrush(Color.FromArgb(32, 32, 32))) g.FillRectangle(dark, 0, 280, 1000, 280);
+        g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+        g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+        foreach (int top in new[] { 20, 300 })
+        {
+            int x = 20;
+            foreach (var s in sizes)
+            {
+                using var ic = AppIcon.Draw(s);
+                g.DrawImage(ic, x, top, s, s);
+                g.DrawImage(ic, new Rectangle(x, top + 60, s * 4, s * 4));
+                x += s * 4 + 24;
+            }
+            using var big = AppIcon.Draw(256);
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            g.DrawImage(big, new Rectangle(760, top, 220, 220));
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+        }
+        b.Save(path, ImageFormat.Png);
     }
 
     static void Pump(int ms)

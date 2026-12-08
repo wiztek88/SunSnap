@@ -1,4 +1,6 @@
-# SnapDock
+# SunSnap
+
+*Formerly SnapDock. Upgrading from it moves your captures, settings and start-with-Windows setting over automatically.*
 
 A small screenshot tool for Windows: press a shortcut, drag (or click a window or UI element it snaps to), mark it up, and it lands in an editor that keeps all your captures.
 
@@ -11,7 +13,7 @@ It was written to survive docking and undocking a laptop: it reads the monitor l
 - Magnifier and pixel guides while selecting.
 - Mark up straight away on the capture, or later in the editor: arrows, boxes, ellipses, highlighter, pen, text, callouts (filled or outline), numbered steps, blur and crop.
 - Shapes can be moved after drawing and can extend past the edge of the image.
-- Every capture is saved as a PNG in `Pictures\SnapDock` and copied to the clipboard. Markup stays editable.
+- Every capture is saved as a PNG in `Pictures\SunSnap` and copied to the clipboard. Markup stays editable.
 - Follows the Windows light or dark setting.
 
 ## Shortcuts
@@ -34,8 +36,8 @@ Needs 64-bit Windows 10 or 11. The Releases page has two downloads of the same a
 
 | File | Size | Use it if |
 |---|---|---|
-| `SnapDock.exe` | about 70 MB | You just want it to work. .NET is built in, nothing else to install. |
-| `SnapDock-small.exe` | under 1 MB | You already have the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed. |
+| `SunSnap.exe` | about 70 MB | You just want it to work. .NET is built in, nothing else to install. |
+| `SunSnap-small.exe` | under 1 MB | You already have the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installed. |
 
 Download one and run it; there's no installer. It sits in the system tray. Right-click the tray icon for options, including "Start with Windows".
 
@@ -49,11 +51,11 @@ Needs the .NET 10 SDK.
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This closes SnapDock if it's running, then makes both downloads in `dist\`: `SnapDock.exe` (self-contained) and `SnapDock-small.exe` (needs .NET 10).
+This closes SunSnap if it's running, then makes both downloads in `dist\`: `SunSnap.exe` (self-contained) and `SunSnap-small.exe` (needs .NET 10).
 
-`SnapDock.exe --selftest <folder>` renders the editor and capture toolbar to PNGs and runs a few checks, for development.
+`SunSnap.exe --selftest <folder>` renders the editor and capture toolbar to PNGs and runs a few checks, for development.
 
 ## Where things are stored
 
-- Captures: `Pictures\SnapDock\*.png`, with editable markup in the hidden `.snapdock` folder next to them.
-- Settings and error log: `%APPDATA%\SnapDock`.
+- Captures: `Pictures\SunSnap\*.png`, with editable markup in the hidden `.sunsnap` folder next to them.
+- Settings and error log: `%APPDATA%\SunSnap`.

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>A filled text box with an arrow pointing at something (tip = TX,TY; box top-left = X,Y).</summary>
 public sealed class CalloutAnn : Annotation, ITextAnn

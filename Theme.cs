@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using Microsoft.Win32;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>
 /// Flat, square, Segoe UI. Neutral greys with one restrained blue accent; follows the Windows

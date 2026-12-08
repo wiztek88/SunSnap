@@ -10,12 +10,12 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
     <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
-    <AssemblyName>SnapDock</AssemblyName>
-    <ApplicationIcon>snapdock.ico</ApplicationIcon>
-    <RootNamespace>SnapDock</RootNamespace>
+    <AssemblyName>SunSnap</AssemblyName>
+    <ApplicationIcon>sunsnap.ico</ApplicationIcon>
+    <RootNamespace>SunSnap</RootNamespace>
     <NoWarn>$(NoWarn);CA1416;WFO1000</NoWarn>
-    <Version>1.1.0</Version>
-    <Product>SnapDock</Product>
+    <Version>1.2.0</Version>
+    <Product>SunSnap</Product>
     <Description>Screenshot and markup tool</Description>
   </PropertyGroup>
 

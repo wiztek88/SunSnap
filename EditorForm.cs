@@ -1,6 +1,6 @@
 using System.Drawing.Imaging;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>Companion editor: library of every snap on the left, markup canvas on the right.</summary>
 sealed class EditorForm : Form
@@ -29,7 +29,7 @@ sealed class EditorForm : Form
         SuspendLayout();
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
-        Text = "SnapDock";
+        Text = "SunSnap";
         Icon = AppIcon.New();
         Font = new Font(Theme.UiFamily, 9.75F);
         Size = new Size(1280, 820);

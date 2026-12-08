@@ -1,6 +1,6 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
-namespace SnapDock;
+namespace SunSnap;
 
 public sealed class Settings
 {
@@ -11,7 +11,7 @@ public sealed class Settings
     public Dictionary<string, int> ToolColors { get; set; } = new();
     public Dictionary<string, float> ToolWidths { get; set; } = new();
 
-    public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SnapDock");
+    public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SunSnap");
     static string FilePath => Path.Combine(Dir, "settings.json");
 
     public static Settings Current { get; private set; } = new();
@@ -114,7 +114,7 @@ sealed class HotkeyWindow : NativeWindow, IDisposable
 }
 
 /// <summary>
-/// The SnapDock mark (blue square, white crop corners, yellow highlight bar), drawn on whole pixels
+/// The SunSnap mark (blue square, white crop corners, yellow highlight bar), drawn on whole pixels
 /// at the exact size Windows asks for, so it is sharp in the tray, title bar and taskbar at any scaling.
 /// </summary>
 static class AppIcon
@@ -159,16 +159,48 @@ static class AppIcon
         using (var bg = new SolidBrush(Color.FromArgb(11, 74, 143)))
             g.FillRectangle(bg, inset, inset, s - inset * 2, s - inset * 2);
 
-        int t = Math.Max(2, R(s * 0.09));      // corner stroke
-        int m = R(s * 0.19), len = R(s * 0.31); // margin and arm length
+        // Crop corners ("snap") sit near the edges so the sun has room in the middle.
+        int t = Math.Max(2, R(s * 0.08));      // corner stroke
+        int m = Math.Max(2, R(s * 0.12)) + inset, len = R(s * 0.26);
         g.FillRectangle(Brushes.White, m, m, len, t);
         g.FillRectangle(Brushes.White, m, m, t, len);
         g.FillRectangle(Brushes.White, s - m - len, s - m - t, len, t);
         g.FillRectangle(Brushes.White, s - m - t, s - m - len, t, len);
 
-        using var hl = new SolidBrush(Color.FromArgb(255, 214, 0));
-        int bh = Math.Max(2, R(s * 0.16));
-        g.FillRectangle(hl, R(s * 0.3), (s - bh) / 2, s - 2 * R(s * 0.3), bh);
+        // The sun. Tiny sizes: just a disc. Small: disc plus four straight rays on whole pixels so they
+        // stay crisp. Large: eight rays.
+        using var sun = new SolidBrush(Color.FromArgb(255, 200, 40));
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+        float c = s / 2f;
+        if (s < 24)
+        {
+            float rd = s * 0.20f;
+            g.FillEllipse(sun, c - rd, c - rd, rd * 2, rd * 2);
+        }
+        else if (s < 48)
+        {
+            float rd = s * 0.15f;
+            g.FillEllipse(sun, c - rd, c - rd, rd * 2, rd * 2);
+            int w = 2, half = s / 2, a = R(s * 0.23), b = R(s * 0.31); // ray from a to b px out from the centre
+            g.FillRectangle(sun, half - w / 2, half - b, w, b - a);
+            g.FillRectangle(sun, half - w / 2, half + a, w, b - a);
+            g.FillRectangle(sun, half - b, half - w / 2, b - a, w);
+            g.FillRectangle(sun, half + a, half - w / 2, b - a, w);
+        }
+        else
+        {
+            float rd = s * 0.13f;
+            g.FillEllipse(sun, c - rd, c - rd, rd * 2, rd * 2);
+            using var ray = new Pen(sun.Color, s * 0.05f) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round };
+            float r1 = rd + s * 0.07f, r2 = rd + s * 0.15f;
+            for (int i = 0; i < 8; i++)
+            {
+                double ang = i * Math.PI / 4;
+                float dx = (float)Math.Cos(ang), dy = (float)Math.Sin(ang);
+                g.DrawLine(ray, c + dx * r1, c + dy * r1, c + dx * r2, c + dy * r2);
+            }
+        }
         return bmp;
     }
 

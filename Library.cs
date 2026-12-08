@@ -3,7 +3,7 @@ using System.Drawing.Imaging;
 using System.Text.Json;
 using Microsoft.VisualBasic.FileIO;
 
-namespace SnapDock;
+namespace SunSnap;
 
 public sealed class SnapDoc
 {
@@ -13,11 +13,11 @@ public sealed class SnapDoc
 }
 
 /// <summary>
-/// Library layout (in Pictures\SnapDock by default):
+/// Library layout (in Pictures\SunSnap by default):
 ///   Snap 2026-12-03 14.05.22.png            flattened image – what you drag into email/Teams
-///   .snapdock\Snap ... .base.png            original pixels
-///   .snapdock\Snap ... .json                editable annotations
-///   .snapdock\thumbs\Snap ... .png          thumbnail cache
+///   .sunsnap\Snap ... .base.png            original pixels
+///   .sunsnap\Snap ... .json                editable annotations
+///   .sunsnap\thumbs\Snap ... .png          thumbnail cache
 /// </summary>
 static class Library
 {
@@ -29,7 +29,7 @@ static class Library
         {
             var r = Settings.Current.Folder;
             if (string.IsNullOrWhiteSpace(r))
-                r = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "SnapDock");
+                r = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "SunSnap");
             Directory.CreateDirectory(r);
             return r;
         }
@@ -39,7 +39,7 @@ static class Library
     {
         get
         {
-            var m = System.IO.Path.Combine(Root, ".snapdock");
+            var m = System.IO.Path.Combine(Root, ".sunsnap");
             if (!Directory.Exists(m))
             {
                 var di = Directory.CreateDirectory(m);

@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using UIA = System.Windows.Automation;
 
-namespace SnapDock;
+namespace SunSnap;
 
 /// <summary>
 /// One capture = one overlay window per monitor, each built from a fresh monitor list.
@@ -121,7 +121,7 @@ sealed class ElementProbe : IDisposable
 
     public ElementProbe()
     {
-        var t = new Thread(Run) { IsBackground = true, Name = "SnapDock element probe" };
+        var t = new Thread(Run) { IsBackground = true, Name = "SunSnap element probe" };
         t.SetApartmentState(ApartmentState.MTA);
         t.Start();
     }
@@ -257,7 +257,7 @@ sealed class OverlayForm : Form
         DoubleBuffered = true;
         Cursor = Cursors.Cross;
         BackColor = Color.Black;
-        Text = "SnapDock capture";
+        Text = "SunSnap capture";
         Bounds = monitor;
 
         dim = new Bitmap(shot.Width, shot.Height, PixelFormat.Format32bppPArgb);
